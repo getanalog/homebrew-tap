@@ -33,14 +33,7 @@ jobs:
           fi
           checker="$RUNNER_TEMP/check_action_release_age.rb"
           git show "$source:$path" > "$checker"
-          # Temporary hosted replay of the exact pin from the original update.
-          observed_base=01d01229bb2d083401a71a4c3ac2c7db9ea8e5f4
-          git fetch --no-tags --depth=1 "https://github.com/${GITHUB_REPOSITORY}.git" "$observed_base"
-          as_of=2026-11-26T16:04:36Z
-          if [[ "$GITHUB_RUN_ATTEMPT" -gt 1 ]]; then
-            as_of=2026-11-27T14:06:19Z
-          fi
-          ruby "$checker" "$observed_base" "$GITHUB_SHA" "$as_of"
+          ruby "$checker" "$base" "$GITHUB_SHA"
 
   hygiene:
     name: "hygiene: no internal references"

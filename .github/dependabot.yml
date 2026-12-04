@@ -2,9 +2,9 @@
 # immutable, not up to date — without this, pins go stale silently
 # (deprecated runtimes, missing fixes) while ratchet stays green.
 #
-# Cooldown: bump PRs wait until a release is 7 days old, so this repo
-# is never among the first installers of a compromised release.
-# Security (CVE) updates bypass the cooldown and fire immediately.
+# Dependabot delays ordinary bump PRs. The Test workflow also checks the
+# publisher's release timestamp before any proposed action runs.
+# GitHub opens security PRs immediately. See README.md for CI exceptions.
 version: 2
 updates:
   - package-ecosystem: github-actions

@@ -44,3 +44,15 @@ continue resolving current dependencies when generating those updates.
 
 To ship a new version: run the "Bump formula" workflow after the PyPI
 release. A daily poller opens the bump PR if that gets forgotten.
+
+Pull request CI checks new action pins before starting its formula, hygiene,
+and workflow lint jobs. Keep the `ratchet:` comment with each full SHA so the
+check can match the exact pin to a published GitHub Release. Rerun the checks
+at or after the eligibility time in the log.
+
+For an urgent security fix, first merge a separately reviewed entry in
+`.github/action_security_exceptions.json` containing `action` (the full
+action path), `sha` (the exact commit), and `advisory` (the CVE or GHSA ID).
+The action update must then be tested against the base with that entry. The
+exception waives the seven-day wait for that pin. CI still verifies the
+upstream release and runs the formula, hygiene, and lint jobs.

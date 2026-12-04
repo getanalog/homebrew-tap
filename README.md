@@ -47,12 +47,15 @@ release. A daily poller opens the bump PR if that gets forgotten.
 
 Pull request CI checks new action pins before starting its formula, hygiene,
 and workflow lint jobs. Keep the `ratchet:` comment with each full SHA so the
-check can match the exact pin to a published GitHub Release. Rerun the checks
-at or after the eligibility time in the log.
+check can match the pin to the publisher's current release tag and use the
+GitHub Release publication timestamp. For mutable releases, that timestamp
+relies on the publisher keeping the version tag bound to the published commit.
+Rerun the checks at or after the eligibility time in the log. Changes to the
+workflow that controls job admission need maintainer review.
 
 For an urgent security fix, first merge a separately reviewed entry in
 `.github/action_security_exceptions.json` containing `action` (the full
 action path), `sha` (the exact commit), and `advisory` (the CVE or GHSA ID).
-The action update must then be tested against the base with that entry. The
+Update the action branch after merging the entry so the next run sees it. The
 exception waives the seven-day wait for that pin. CI still verifies the
 upstream release and runs the formula, hygiene, and lint jobs.

@@ -24,9 +24,16 @@ jobs:
           set -euo pipefail
           git init -q
           git fetch --no-tags --depth=2 "https://github.com/${GITHUB_REPOSITORY}.git" "$GITHUB_SHA"
+          base="${GITHUB_SHA}^1"
+          source="$base"
+          path=scripts/check_action_release_age.rb
+          # The first PR that installs the checker has no base copy.
+          if ! git cat-file -e "$source:$path"; then
+            source="$GITHUB_SHA"
+          fi
           checker="$RUNNER_TEMP/check_action_release_age.rb"
-          git show "${GITHUB_SHA}:scripts/check_action_release_age.rb" > "$checker"
-          ruby "$checker" "${GITHUB_SHA}^1" "$GITHUB_SHA"
+          git show "$source:$path" > "$checker"
+          ruby "$checker" "$base" "$GITHUB_SHA"
 
   hygiene:
     name: "hygiene: no internal references"

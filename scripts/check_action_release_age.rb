@@ -69,7 +69,8 @@ module ActionReleaseAge
       raise "#{EXCEPTIONS} entries must be JSON objects" unless entry.is_a?(Hash)
 
       action, sha, advisory = entry.values_at("action", "sha", "advisory")
-      if !PIN_PATTERN.match?("#{action}@#{sha}") || !ADVISORY_PATTERN.match?(advisory.to_s)
+      if !action.is_a?(String) || !sha.is_a?(String) || !advisory.is_a?(String) ||
+         !PIN_PATTERN.match?("#{action}@#{sha}") || !ADVISORY_PATTERN.match?(advisory)
         raise "#{EXCEPTIONS} requires an action, a full SHA, and a CVE or GHSA advisory"
       end
 

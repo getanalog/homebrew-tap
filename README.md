@@ -50,8 +50,9 @@ and workflow lint jobs. Keep the `ratchet:` comment with each full SHA so the
 check can match the pin to the publisher's current release tag and use the
 GitHub Release publication timestamp. For mutable releases, that timestamp
 relies on the publisher keeping the version tag bound to the published commit.
-Rerun the checks at or after the eligibility time in the log. Changes to the
-workflow that controls job admission need maintainer review.
+Rerun the checks at or after the eligibility time in the log. The pull
+request supplies the workflow definition, so changes to it need maintainer
+review. After installation, the workflow reads the checker from the PR base.
 
 For an urgent security fix, first merge a separately reviewed entry in
 `.github/action_security_exceptions.json` containing `action` (the full

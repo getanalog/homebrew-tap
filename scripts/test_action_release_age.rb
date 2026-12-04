@@ -111,6 +111,9 @@ module ActionReleaseAgeTest
         File.write(EXCEPTION_FILE, "{}")
         malformed = commit
         check("invalid policy fails before merge", approved, malformed, TOO_YOUNG, 1, "must contain a JSON array")
+        exception(10**39)
+        invalid_sha = commit
+        check("exception SHA must be a string", approved, invalid_sha, TOO_YOUNG, 1, "requires an action, a full SHA")
         File.write(EXCEPTION_FILE, "[]")
         repaired = commit
         check("policy can be repaired", malformed, repaired, TOO_YOUNG, 0, "check passed")
